@@ -1,0 +1,32 @@
+{
+  "id": "ssbu",
+  "held": true,
+  "channel": "official",
+  "min_launcher": "0.1.7",
+  "name": "Super Smash Bros. Ultimate",
+  "short_name": "Smash Ultimate",
+  "version": "0.6.3",
+  "server_game": "opensmashmp",
+  "tile_seed": "#2",
+  "accent": "#ff3b30",
+  "group_icons": { "Display": "monitor", "Graphics": "eye", "Sound": "volume", "Online": "globe" },
+  "repo": "OpenSmash-Ultimate/OpenSmash-Ultimate",
+  "accepted_repos": ["OpenSmash-Ultimate/OpenSmash-Ultimate"],
+  "known_repos": [],
+  "protocol": "recomplauncher",
+  "launch_adapter": "opensmash",
+  "start_in": "{install}",
+  "front_end": { "program": ["OpenSmash.exe"], "env": { "OPENSMASH_UPDATE": "off" } },
+  "proof": ["OpenSmash.exe", "tools/recomplauncher_prepare.ps1"],
+  "disk_bytes": 64424509440,
+  "memory_bytes": 17179869184,
+  "setup_minutes": 45,
+  "update_rebuilds": true,
+  "packages": {
+    "windows-x64": [
+      { "repo": "OpenSmash-Ultimate/OpenSmash-Ultimate", "tag": "v0.6.3", "name": "OpenSmash-v0.6.3-Windows-x64.zip",
+        "size": 85292952, "sha256": "d29abe2f774a264dcb0104d89e72ba4c9b37127534603dd923cfe50036da90a7",
+        "kind": "zip", "avx2": false }
+    ]
+  }
+}

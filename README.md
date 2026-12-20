@@ -44,6 +44,7 @@ Launchers from 0.1.7 announce a new game to every player, with its art and the p
 Each recomp is its authors' work; `recomplauncher.json` names its repository. Mario Kart World's key binding texts are
 from [mkw-recomp](https://github.com/adriadam10/mkw-recomp) (MIT, Copyright (c) 2026 Adrià). Need for Speed Underground
 2's pictures are from SteamGridDB: cover 43800 and logo 2845 by EthanBB, square 458490 by thatRdude, hero 137838 by
-Snakerov. The games, their names and their artwork belong to their owners.
+Snakerov. Super Smash Bros. Ultimate's are from there too: cover 90008 by Gums, square 784247 by CandiedCat, hero 21448 by yst,
+logo 41499 by skua. The games, their names and their artwork belong to their owners.
 
 The rest is [GPL-3.0](LICENSE).

@@ -1,0 +1,38 @@
+# Super Smash Bros. Ultimate: its settings' words in English, the source of every other language of this folder.
+# Written by tools/game_texts.py from ../recomplauncher.json: run it again, never edit this file.
+# key = value; "\n" is a line break. Keys: see the script.
+
+group.Display = Display
+group.Graphics = Graphics
+group.Sound = Sound
+group.Online = Online
+
+window = Window
+window.choice.0 = Window
+window.choice.1 = Borderless
+window.choice.2 = Full screen
+
+window_size = Window size
+
+pacing = Frame pacing
+pacing.help = Steady 60 suits any monitor. With G-Sync or FreeSync each frame is shown the moment it is ready.
+pacing.choice.0 = Steady 60
+pacing.choice.1 = G-Sync or FreeSync monitor
+pacing.choice.2 = Follow the monitor
+
+overlay = Show the frame rate
+
+render_scale = Render scale
+render_scale.help = How many pixels the game draws. 1x is 1920 × 1080, the game's own; higher is sharper and asks more of the graphics card.
+render_scale.choice.1 = As big as the window
+
+aspect = Aspect ratio
+aspect.help = A wider picture shows more at the sides. Online matches are always at 16:9.
+aspect.choice.1 = The monitor's
+
+renderer = Renderer
+renderer.choice.0 = Automatic
+
+volume = Volume
+
+net_ping = Show the ping in online fights
