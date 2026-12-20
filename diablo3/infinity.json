@@ -1,6 +1,7 @@
 {
   "id": "diablo3",
-  "held": true,
+  "stage": "soon",
+  "min_launcher": "0.1.9",
   "channel": "official",
   "name": "Diablo III: Eternal Collection",
   "short_name": "Diablo III",
@@ -64,9 +65,9 @@
     "asset": {
       "repo": "InfinityMP/Diablo3MP",
       "tag": "v0.1.0",
-      "name": "diablo3mp-0.1.0-windows-x64.zip",
-      "size": 0,
-      "sha256": "",
+      "name": "Diablo3MP-0.1.0.zip",
+      "size": 1408149,
+      "sha256": "4205343168dec42847a6e864b76dcd9b0b4242c286e19eaccfc87e18d7c5b400",
       "kind": "zip"
     },
     "online": {

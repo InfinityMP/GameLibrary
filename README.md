@@ -20,6 +20,14 @@ new launcher.
 In `infinity.json`, `channel` says whose build the recomp is: `official` (another author's, used as they publish it) or
 `fork` (Infinity's own). `min_launcher` keeps a game that needs something new from the launchers that lack it.
 
+What `infinity.json` can say for a recomp that `recomplauncher.json` alone can't describe (launchers from 0.1.7):
+
+| | |
+| --- | --- |
+| `start_in` | The folder the game starts in (`{install}`), when it isn't its program's own |
+| `prepare_env` | Added to the setup's environment; `{version}` is the version being set up |
+| `options` | More options, written as the manifest writes its own; `"format": "word"` is a file that holds one value |
+
 ## Changing something
 
 1. Edit the game's files. For a new version: `version`, and each package's `tag`, `name`, `size` and `sha256`.
@@ -39,12 +47,30 @@ Launchers from 0.1.7 announce a new game to every player, with its art and the p
 | `about` | What the project is, in a sentence or two (translated as `game.about` in `i18n/`). Without it the launcher says the game is here and how it is set up |
 | `credits` | Who made the recomp, as they call themselves. Without it, the owner of its repository: for a fork, of the first of `known_repos` |
 
+## Coming soon, beta, released
+
+`stage` in `infinity.json` says how far a game's online play is, from launchers 0.1.9 on:
+
+| | |
+| --- | --- |
+| `soon` | Shown on Add a game, dimmed, with what it is (`about`). It can't be installed, and it is not announced |
+| `beta` | Playable, marked Beta on Add a game and on its page: its online play is still being made |
+| `released` | Playable, nothing marked. A game without `stage` is released |
+
+A game coming soon needs `min_launcher` 0.1.9 or later: older launchers know no `stage` and would offer it. It needs a
+`recomplauncher.json` all the same, which can be as small as its name, its repository and `start.program`, and its art.
+When it moves to `beta`, every player is told, as of a new game: launchers ask for the library every hour, and put one
+with a game that just became playable in place by themselves.
+
 ## Credits
 
 Each recomp is its authors' work; `recomplauncher.json` names its repository. Mario Kart World's key binding texts are
 from [mkw-recomp](https://github.com/adriadam10/mkw-recomp) (MIT, Copyright (c) 2026 Adrià). Need for Speed Underground
 2's pictures are from SteamGridDB: cover 43800 and logo 2845 by EthanBB, square 458490 by thatRdude, hero 137838 by
 Snakerov. Diablo III's are from there too, by an_angry_mexican: cover 112698 (also the square), hero 22321 and logo 26099.
-The games, their names and their artwork belong to their owners.
+Super Smash Bros. Ultimate's: cover 90008 by Gums, square 784247 by CandiedCat, hero 21448 by yst, logo 41499 by skua.
+The Forza games' covers and heroes: Forza Horizon 2's cover 476052 and hero 114647, Forza Horizon 3's cover 476060 and
+hero 114650, by Snakerov; Forza Motorsport 5's cover 48300 by TerrorK and hero 16975 by Arthur Lopes. Their squares and
+logos are ForzaMP's own emblem and wordmark. The games, their names and their artwork belong to their owners.
 
 The rest is [GPL-3.0](LICENSE).

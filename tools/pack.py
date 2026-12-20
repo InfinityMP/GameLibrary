@@ -55,6 +55,10 @@ def problems(library: dict) -> list[str]:
             out.append(f"{gid}/infinity.json: its id is {profile.get('id')!r}")
         if profile.get("channel") not in ("official", "fork"):
             out.append(f"{gid}/infinity.json: channel is \"official\" (another author's recomp) or \"fork\" (Infinity's build)")
+        if profile.get("stage", "released") not in ("soon", "beta", "released"):
+            out.append(f"{gid}/infinity.json: stage is \"soon\", \"beta\" or \"released\"")
+        if profile.get("stage") == "soon" and tuple(int(n) for n in profile.get("min_launcher", "0").split(".")) < (0, 1, 9):
+            out.append(f"{gid}/infinity.json: a game coming soon needs min_launcher 0.1.9 or later (older launchers would offer it)")
         assets = [a for group in profile.get("packages", {}).values() for a in group]
         assets += [profile["mod"]["asset"]] if profile.get("mod") else []
         for a in assets: # never downloaded unchecked

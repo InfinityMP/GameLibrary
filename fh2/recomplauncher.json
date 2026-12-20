@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "name": "Forza Horizon 2",
+  "repo": "InfinityMP/ForzaMP",
+  "start": {
+    "program": [
+      "ForzaMP.exe"
+    ]
+  }
+}

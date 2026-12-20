@@ -1,6 +1,7 @@
 {
   "group_icons": { "Graphics": "eye", "Controls": "gamepad", "Game": "play", "Advanced": "settings", "Display": "monitor", "Language": "globe" },
   "id": "starfox",
+  "stage": "beta",
   "channel": "fork",
   "name": "Star Fox",
   "short_name": "Star Fox",

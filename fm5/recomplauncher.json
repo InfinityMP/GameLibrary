@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "name": "Forza Motorsport 5",
+  "repo": "InfinityMP/ForzaMP",
+  "start": {
+    "program": [
+      "ForzaMP.exe"
+    ]
+  }
+}

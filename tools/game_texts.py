@@ -14,6 +14,7 @@ word's key is the manifest's id of what it names, never its English, so an Engli
   game.about                   infinity.json's "about": what the launcher says of the game when it announces it
 
 The key bindings (infinity.json's "key_bindings") are a category like the others: an action is a setting.
+So are its "options".
 
 Run it after a manifest changes (the tests stop on an en.lang that differs from its manifest). It also tells, for every
 other language, the keys it lacks and the ones en.lang no longer has. A translation whose English changed keeps its key:
@@ -96,6 +97,12 @@ def with_key_bindings(manifest: dict, bindings: dict) -> dict:
     return {**manifest, "groups": [{"id": g} for g in groups], "settings": manifest.get("settings", []) + actions}
 
 
+def with_options(manifest: dict, options: dict) -> dict:
+    """The manifest with infinity.json's "options", written as the manifest writes its own."""
+    return {**manifest, "groups": manifest.get("groups", []) + options.get("groups", []),
+            "settings": manifest.get("settings", []) + options.get("settings", [])}
+
+
 def render(name: str, items: list[tuple[str, str]]) -> str:
     lines = [f"# {name}: its settings' words in English, the source of every other language of this folder.",
              "# Written by tools/game_texts.py from ../recomplauncher.json: run it again, never edit this file.",
@@ -126,7 +133,8 @@ def main() -> int:
         manifest = json.loads((game / "recomplauncher.json").read_text(encoding="utf-8"))
         infinity = json.loads((game / "infinity.json").read_text(encoding="utf-8"))
         name = infinity.get("name", game.name)
-        items = entries(with_key_bindings(manifest, infinity.get("key_bindings", {})))
+        bound = with_key_bindings(manifest, infinity.get("key_bindings", {}))
+        items = entries(with_options(bound, infinity.get("options", {})))
         if infinity.get("about"):
             items.insert(0, ("game.about", infinity["about"]))
         text = render(name, items)

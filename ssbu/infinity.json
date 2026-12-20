@@ -1,0 +1,56 @@
+{
+  "id": "ssbu",
+  "stage": "soon",
+  "channel": "official",
+  "min_launcher": "0.1.9",
+  "name": "Super Smash Bros. Ultimate",
+  "short_name": "Smash Ultimate",
+  "about": "Everyone is here, now natively on your PC. OpenSmash rebuilds Super Smash Bros. Ultimate from your own copy of the game into a program made for your computer, with no emulator.",
+  "credits": "OpenSmash",
+  "version": "0.6.3",
+  "server_game": "opensmashmp",
+  "tile_seed": "#2",
+  "accent": "#ff3b30",
+  "group_icons": { "Display": "monitor", "Graphics": "eye", "Sound": "volume", "Online": "globe", "Save": "trophy" },
+  "repo": "OpenSmash-Ultimate/OpenSmash-Ultimate",
+  "accepted_repos": ["OpenSmash-Ultimate/OpenSmash-Ultimate"],
+  "known_repos": [],
+  "protocol": "recomplauncher",
+  "launch_adapter": "opensmash",
+  "prepare_env": { "OPENSMASH_RELEASE_TAG": "v{version}", "SSBU_DISCORD": "0" },
+  "start_in": "{install}",
+  "proof": ["OpenSmash.exe", "tools/recomplauncher_prepare.ps1"],
+  "disk_bytes": 64424509440,
+  "memory_bytes": 17179869184,
+  "setup_minutes": 45,
+  "update_rebuilds": true,
+  "options": {
+    "config": [
+      { "id": "complete_save", "format": "word", "file": [{ "path": "{install}/config/complete_save.txt" }] },
+      { "id": "unlock_fighters", "format": "word", "file": [{ "path": "{install}/config/unlock_fighters.txt" }] }
+    ],
+    "groups": [{ "id": "Save" }],
+    "settings": [
+      {
+        "id": "complete_save", "in": "complete_save", "group": "Save", "label": "Unlock everything",
+        "help": "The base game's fighters, songs, challenges and Mii outfits. The game makes your save the first time you play: everything is unlocked from the second time on. What is unlocked already stays when you turn this off.",
+        "choices": [{ "label": "Off", "set": { "complete_save": "off" } }, { "label": "On", "set": { "complete_save": "on" } }],
+        "defaults": { "complete_save": "on" }
+      },
+      {
+        "id": "unlock_fighters", "in": "unlock_fighters", "group": "Save", "label": "Unlock the fighters",
+        "help": "Only the base game's fighters, when Unlock everything is off.",
+        "choices": [{ "label": "Off", "set": { "unlock_fighters": "off" } }, { "label": "On", "set": { "unlock_fighters": "on" } }],
+        "defaults": { "unlock_fighters": "on" },
+        "when": { "complete_save": "off" }
+      }
+    ]
+  },
+  "packages": {
+    "windows-x64": [
+      { "repo": "OpenSmash-Ultimate/OpenSmash-Ultimate", "tag": "v0.6.3", "name": "OpenSmash-v0.6.3-Windows-x64.zip",
+        "size": 85292952, "sha256": "d29abe2f774a264dcb0104d89e72ba4c9b37127534603dd923cfe50036da90a7",
+        "kind": "zip", "avx2": false }
+    ]
+  }
+}
