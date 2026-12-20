@@ -32,6 +32,13 @@ In `infinity.json`, `channel` says whose build the recomp is: `official` (anothe
 Make its folder with the files above and add its id to `library.json`. A game that starts and is set up the way
 `recomplauncher.json` can say needs no launcher code.
 
+Launchers from 0.1.7 announce a new game to every player, with its art and the project it comes from. In its `infinity.json`:
+
+| | |
+| --- | --- |
+| `about` | What the project is, in a sentence or two (translated as `game.about` in `i18n/`). Without it the launcher says the game is here and how it is set up |
+| `credits` | Who made the recomp, as they call themselves. Without it, the owner of its repository: for a fork, of the first of `known_repos` |
+
 ## Credits
 
 Each recomp is its authors' work; `recomplauncher.json` names its repository. Mario Kart World's key binding texts are

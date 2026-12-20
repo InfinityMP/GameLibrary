@@ -11,6 +11,7 @@ word's key is the manifest's id of what it names, never its English, so an Engli
                                own settings.off / settings.on), nor a number, a size, an acronym or a name ("60", "4x",
                                "1080p", "SMAA", "Vulkan", "日本語")
   group.<group id>             a category's name, or the name of a heading of the key bindings
+  game.about                   infinity.json's "about": what the launcher says of the game when it announces it
 
 The key bindings (infinity.json's "key_bindings") are a category like the others: an action is a setting.
 
@@ -101,7 +102,7 @@ def render(name: str, items: list[tuple[str, str]]) -> str:
              "# key = value; \"\\n\" is a line break. Keys: see the script."]
     last = ""
     for key, value in items:
-        setting = None if key.startswith("group.") else key.split(".")[0]
+        setting = None if key.startswith("group.") else key if key == "game.about" else key.split(".")[0]
         if setting != last:
             lines.append("")
             last = setting
@@ -126,6 +127,8 @@ def main() -> int:
         infinity = json.loads((game / "infinity.json").read_text(encoding="utf-8"))
         name = infinity.get("name", game.name)
         items = entries(with_key_bindings(manifest, infinity.get("key_bindings", {})))
+        if infinity.get("about"):
+            items.insert(0, ("game.about", infinity["about"]))
         text = render(name, items)
         target = game / "i18n" / "en.lang"
         if check:
