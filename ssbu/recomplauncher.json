@@ -48,7 +48,7 @@
   },
   "start": {
     "program": ["build/ssbu.exe", "OpenSmash.exe"],
-    "args": ["dump/modules", "--status", "30", "--online"]
+    "args": ["dump/modules", "--status", "30"]
   },
   "saves": ["{install}/save", "{install}/miis"],
   "folders": {
