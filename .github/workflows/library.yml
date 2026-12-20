@@ -1,0 +1,71 @@
+name: Library
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    outputs:
+      publish: ${{ steps.revision.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check and pack
+        run: python3 tools/pack.py
+
+      # the launcher's own reader, once a released launcher has it
+      - name: The released launcher reads it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir "$RUNNER_TEMP/launcher" && cd "$RUNNER_TEMP/launcher"
+          gh release download -R InfinityMP/Launcher -p infinity-launcher-linux-x86_64
+          chmod +x infinity-launcher-linux-x86_64
+          if ./infinity-launcher-linux-x86_64 --help | grep -q -- --check-library; then
+            ./infinity-launcher-linux-x86_64 --check-library "$GITHUB_WORKSPACE"
+          else
+            echo "::notice::the released launcher has no --check-library yet"
+          fi
+
+      # a push that raises the revision in library.json is published; any other only checked
+      - name: Is it a new revision?
+        id: revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          revision=$(jq .revision library.json)
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '[.[].tag_name | select(test("^r[0-9]+$")) | .[1:] | tonumber] | max // 0')
+          echo "revision $revision, published $latest"
+          if [ "$revision" -gt "$latest" ]; then echo "publish=true" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: library
+          path: out/
+
+  publish:
+    needs: check
+    if: github.event_name == 'push' && needs.check.outputs.publish == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: library
+          path: out
+      # a draft until every file is up: launchers ask for the latest release
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="r$(jq .revision out/library.json)"
+          gh release create "$tag" --draft --target "$GITHUB_SHA" --title "Game library $tag" --notes "$(jq -r '"Games: " + ([.games[].id] | join(", "))' out/library.json)" out/*
+          gh release edit "$tag" --draft=false --latest
