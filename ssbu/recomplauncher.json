@@ -48,7 +48,8 @@
   },
   "start": {
     "program": ["build/ssbu.exe", "OpenSmash.exe"],
-    "args": ["dump/modules", "--status", "30"]
+    "args": ["dump/modules", "--status", "30"],
+    "env": { "SSBU_DISCORD": "0", "SSBU_OFFICIAL_LOBBY": "127.0.0.1:9", "SSBU_RESULTS_LOBBY": "off", "SSBU_MASTERY_REPORT": "0", "SSBU_MASTERY_PRESENCE": "0" }
   },
   "saves": ["{install}/save", "{install}/miis"],
   "folders": {
