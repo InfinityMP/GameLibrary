@@ -6,7 +6,7 @@
   "inputs": [
     {
       "id": "game",
-      "label": "Super Smash Bros. Ultimate: a folder with the game (.xci, .nsp or .nca), its 13.0.5 update .nsp and any DLC .nsp",
+      "label": "Super Smash Bros. Ultimate: a folder with the game (.xci, .nsp, .nsz or .nca), its 13.0.5 update and any DLC (.nsp or .nsz)",
       "role": "game",
       "formats": [{ "type": "folder" }],
       "check": { "ids": ["01006A800016E000"] }
