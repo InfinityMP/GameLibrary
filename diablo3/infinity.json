@@ -1,0 +1,76 @@
+{
+  "id": "diablo3",
+  "held": true,
+  "channel": "official",
+  "name": "Diablo III: Eternal Collection",
+  "short_name": "Diablo III",
+  "about": "Sanctuary needs its heroes again. Diablo III Recomp rebuilds Diablo III: Eternal Collection from your own copy of the game into a program made for your PC, with no emulator.",
+  "version": "1.10.1",
+  "server_game": "diablo3mp",
+  "tile_seed": "#4",
+  "accent": "#2fb5a8",
+  "group_icons": {
+    "Display": "monitor",
+    "Graphics": "eye",
+    "Sound": "volume",
+    "Controls": "gamepad",
+    "Language": "globe"
+  },
+  "repo": "retrogameworld/Diablo3Recomp",
+  "accepted_repos": [
+    "retrogameworld/Diablo3Recomp",
+    "InfinityMP/Diablo3Recomp"
+  ],
+  "known_repos": [],
+  "protocol": "recomplauncher",
+  "start_in": "{install}",
+  "front_end": {
+    "program": [
+      "Diablo3Recomp.exe"
+    ]
+  },
+  "proof": [
+    "Diablo3Recomp.exe",
+    "bin/lasrecomp.exe"
+  ],
+  "disk_bytes": 26843545600,
+  "memory_bytes": 8589934592,
+  "setup_minutes": 20,
+  "update_rebuilds": true,
+  "packages": {
+    "windows-x64": [
+      {
+        "repo": "retrogameworld/Diablo3Recomp",
+        "tag": "v1.10.1",
+        "name": "Diablo3Recomp_Windows_v1.10.1.zip",
+        "size": 140417423,
+        "sha256": "8f5135437629ab158d3b63fa4934fb5a67edd776a1aa6893d59060d792021081",
+        "kind": "zip",
+        "strip": "*/",
+        "avx2": true
+      }
+    ]
+  },
+  "mod": {
+    "id": "diablo3mp",
+    "name": "Diablo3MP",
+    "version": "0.1.0",
+    "mods_dir": "{install}/mods",
+    "launch_args": [
+      "play",
+      "--install",
+      "{install}"
+    ],
+    "asset": {
+      "repo": "InfinityMP/Diablo3MP",
+      "tag": "v0.1.0",
+      "name": "diablo3mp-0.1.0-windows-x64.zip",
+      "size": 0,
+      "sha256": "",
+      "kind": "zip"
+    },
+    "online": {
+      "settings": "{install}/mods/diablo3mp/settings.ini"
+    }
+  }
+}

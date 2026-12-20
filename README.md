@@ -44,6 +44,7 @@ Launchers from 0.1.7 announce a new game to every player, with its art and the p
 Each recomp is its authors' work; `recomplauncher.json` names its repository. Mario Kart World's key binding texts are
 from [mkw-recomp](https://github.com/adriadam10/mkw-recomp) (MIT, Copyright (c) 2026 Adrià). Need for Speed Underground
 2's pictures are from SteamGridDB: cover 43800 and logo 2845 by EthanBB, square 458490 by thatRdude, hero 137838 by
-Snakerov. The games, their names and their artwork belong to their owners.
+Snakerov. Diablo III's are from there too, by an_angry_mexican: cover 112698 (also the square), hero 22321 and logo 26099.
+The games, their names and their artwork belong to their owners.
 
 The rest is [GPL-3.0](LICENSE).

@@ -1,0 +1,111 @@
+# Diablo III: Eternal Collection: its settings' words in English, the source of every other language of this folder.
+# Written by tools/game_texts.py from ../recomplauncher.json: run it again, never edit this file.
+# key = value; "\n" is a line break. Keys: see the script.
+
+game.about = Sanctuary needs its heroes again. Diablo III Recomp rebuilds Diablo III: Eternal Collection from your own copy of the game into a program made for your PC, with no emulator.
+
+group.Display = Display
+group.Graphics = Graphics
+group.Sound = Sound
+group.Controls = Controls
+group.Language = Language
+
+display_mode = Window
+display_mode.help = F11 or Alt+Enter switches it while you play.
+display_mode.choice.0 = Window
+display_mode.choice.1 = Borderless
+display_mode.choice.2 = Full screen
+
+d3_wide = Aspect ratio
+d3_wide.help = A wider picture shows more of the world at the sides, up to ultrawide.
+d3_wide.choice.1 = Fill the window
+
+frame_rate = Frame rate
+frame_rate.help = 120 is smoother on a fast screen and needs a stronger PC.
+
+d3_zoom = Camera distance
+d3_zoom.help = Moves the camera back to show more around your hero. About 120% is as far as the PC version's.
+
+d3_text_size = Text size
+d3_text_size.help = The game's own text: menus, item descriptions, quests and dialogue.
+d3_text_size.choice.0 = Normal
+d3_text_size.choice.1 = Larger
+d3_text_size.choice.2 = Largest
+
+show_fps = Show the frame rate
+
+resolution = Resolution
+resolution.help = The size the game is drawn at. Higher than your screen gives smoother edges and asks more of the graphics card.
+resolution.choice.0 = Automatic
+resolution.choice.1 = The screen's
+
+gtao = Ambient occlusion
+gtao.help = Soft shadows where things meet: corners, under walls, between rocks.
+gtao.choice.1 = Low
+gtao.choice.2 = High
+
+d3_shadows = Sharper shadows
+
+anisotropic = Anisotropic filtering
+anisotropic.help = Keeps the ground and walls sharp where they lean away from the camera.
+
+texture_detail = Texture detail
+texture_detail.choice.0 = Normal
+texture_detail.choice.1 = Sharper
+texture_detail.choice.2 = Sharpest
+
+d3_coop_effects = Every effect in co-op
+d3_coop_effects.help = With several players on one screen the game leaves some spell effects out to keep its speed. On: they all stay.
+
+d3_look = Picture look
+d3_look.help = Changes the colours of the world. The menus keep theirs.
+d3_look.choice.1 = Vivid
+d3_look.choice.2 = Gritty
+d3_look.choice.3 = Black and white
+d3_look.choice.4 = Sepia
+d3_look.choice.5 = Warm
+d3_look.choice.6 = Cold
+d3_look.choice.7 = Bleached
+
+volume = Volume
+volume.help = On top of the game's own volumes. 1.00 is the game's level.
+
+music_volume = Music volume
+music_volume.help = On top of the game's own music volume. 3.00 is the recomp's usual level.
+
+sound_mono = Sound
+sound_mono.choice.0 = Stereo
+sound_mono.choice.1 = Mono
+
+movie_audio = Sound in movies
+
+d3_mouse = Mouse
+d3_mouse.help = In play, hold the left button to walk.
+d3_mouse.choice.1 = Menus only
+d3_mouse.choice.2 = Menus and play
+
+prompts = Button icons
+prompts.choice.0 = Automatic
+prompts.choice.4 = Keyboard
+
+dpad_move = D-pad moves the hero
+
+stick_walk = Walk on a light tilt
+stick_walk.help = A small push of the stick makes your hero walk slowly.
+
+stick_deadzone = Stick dead zone
+stick_deadzone.help = Raise it if your hero moves with the stick at rest.
+
+stick_sensitivity = Stick sensitivity
+
+rumble = Vibration
+
+rumble_strength = Vibration strength
+
+background_input = Controller works in the background
+
+language = Language
+language.choice.0 = Automatic
+language.choice.1 = English
+language.choice.4 = Deutsch
+language.choice.5 = Italiano
