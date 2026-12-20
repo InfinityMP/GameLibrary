@@ -2,6 +2,8 @@
 # Written by tools/game_texts.py from ../recomplauncher.json: run it again, never edit this file.
 # key = value; "\n" is a line break. Keys: see the script.
 
+game.about = Everyone is here, now natively on your PC. OpenSmash rebuilds Super Smash Bros. Ultimate from your own copy of the game into a program made for your computer, with no emulator.
+
 group.Display = Display
 group.Graphics = Graphics
 group.Sound = Sound
