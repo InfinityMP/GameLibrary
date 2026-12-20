@@ -55,7 +55,7 @@
   "mod": {
     "id": "diablo3mp",
     "name": "Diablo3MP",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "mods_dir": "{install}/mods",
     "launch_args": [
       "play",
@@ -64,10 +64,10 @@
     ],
     "asset": {
       "repo": "InfinityMP/Diablo3MP",
-      "tag": "v0.1.0",
-      "name": "Diablo3MP-0.1.0.zip",
-      "size": 1408149,
-      "sha256": "4205343168dec42847a6e864b76dcd9b0b4242c286e19eaccfc87e18d7c5b400",
+      "tag": "v0.2.0",
+      "name": "Diablo3MP-0.2.0.zip",
+      "size": 1415809,
+      "sha256": "5b741951cbfb227f38999c85edcfd0d93966cc297bdb8c19741af6ff02be2552",
       "kind": "zip"
     },
     "online": {
