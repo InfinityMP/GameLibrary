@@ -6,6 +6,7 @@ group.Display = Display
 group.Graphics = Graphics
 group.Sound = Sound
 group.Online = Online
+group.Save = Save
 
 window = Window
 window.choice.0 = Window
@@ -36,3 +37,9 @@ renderer.choice.0 = Automatic
 volume = Volume
 
 net_ping = Show the ping in online fights
+
+complete_save = Unlock everything
+complete_save.help = The base game's fighters, songs, challenges and Mii outfits. The game makes your save the first time you play: everything is unlocked from the second time on. What is unlocked already stays when you turn this off.
+
+unlock_fighters = Unlock the fighters
+unlock_fighters.help = Only the base game's fighters, when Unlock everything is off.

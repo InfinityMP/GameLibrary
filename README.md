@@ -20,6 +20,14 @@ new launcher.
 In `infinity.json`, `channel` says whose build the recomp is: `official` (another author's, used as they publish it) or
 `fork` (Infinity's own). `min_launcher` keeps a game that needs something new from the launchers that lack it.
 
+What `infinity.json` can say for a recomp that `recomplauncher.json` alone can't describe (launchers from 0.1.7):
+
+| | |
+| --- | --- |
+| `start_in` | The folder the game starts in (`{install}`), when it isn't its program's own |
+| `prepare_env` | Added to the setup's environment; `{version}` is the version being set up |
+| `options` | More options, written as the manifest writes its own; `"format": "word"` is a file that holds one value |
+
 ## Changing something
 
 1. Edit the game's files. For a new version: `version`, and each package's `tag`, `name`, `size` and `sha256`.

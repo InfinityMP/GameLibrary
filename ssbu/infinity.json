@@ -9,12 +9,13 @@
   "server_game": "opensmashmp",
   "tile_seed": "#2",
   "accent": "#ff3b30",
-  "group_icons": { "Display": "monitor", "Graphics": "eye", "Sound": "volume", "Online": "globe" },
+  "group_icons": { "Display": "monitor", "Graphics": "eye", "Sound": "volume", "Online": "globe", "Save": "trophy" },
   "repo": "OpenSmash-Ultimate/OpenSmash-Ultimate",
   "accepted_repos": ["OpenSmash-Ultimate/OpenSmash-Ultimate"],
   "known_repos": [],
   "protocol": "recomplauncher",
   "launch_adapter": "opensmash",
+  "prepare_env": { "OPENSMASH_RELEASE_TAG": "v{version}" },
   "start_in": "{install}",
   "front_end": { "program": ["OpenSmash.exe"], "env": { "OPENSMASH_UPDATE": "off" } },
   "proof": ["OpenSmash.exe", "tools/recomplauncher_prepare.ps1"],
@@ -22,6 +23,28 @@
   "memory_bytes": 17179869184,
   "setup_minutes": 45,
   "update_rebuilds": true,
+  "options": {
+    "config": [
+      { "id": "complete_save", "format": "word", "file": [{ "path": "{install}/config/complete_save.txt" }] },
+      { "id": "unlock_fighters", "format": "word", "file": [{ "path": "{install}/config/unlock_fighters.txt" }] }
+    ],
+    "groups": [{ "id": "Save" }],
+    "settings": [
+      {
+        "id": "complete_save", "in": "complete_save", "group": "Save", "label": "Unlock everything",
+        "help": "The base game's fighters, songs, challenges and Mii outfits. The game makes your save the first time you play: everything is unlocked from the second time on. What is unlocked already stays when you turn this off.",
+        "choices": [{ "label": "Off", "set": { "complete_save": "off" } }, { "label": "On", "set": { "complete_save": "on" } }],
+        "defaults": { "complete_save": "on" }
+      },
+      {
+        "id": "unlock_fighters", "in": "unlock_fighters", "group": "Save", "label": "Unlock the fighters",
+        "help": "Only the base game's fighters, when Unlock everything is off.",
+        "choices": [{ "label": "Off", "set": { "unlock_fighters": "off" } }, { "label": "On", "set": { "unlock_fighters": "on" } }],
+        "defaults": { "unlock_fighters": "on" },
+        "when": { "complete_save": "off" }
+      }
+    ]
+  },
   "packages": {
     "windows-x64": [
       { "repo": "OpenSmash-Ultimate/OpenSmash-Ultimate", "tag": "v0.6.3", "name": "OpenSmash-v0.6.3-Windows-x64.zip",
