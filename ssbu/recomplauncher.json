@@ -49,7 +49,7 @@
   "start": {
     "program": ["build/ssbu.exe"],
     "args": ["dump/modules", "--status", "30", "--online"],
-    "env": { "SSBU_DISCORD": "0", "SSBU_RESULTS_LOBBY": "off", "SSBU_MASTERY_REPORT": "0", "SSBU_MASTERY_PRESENCE": "0" }
+    "env": { "SSBU_DISCORD": "0", "SSBU_MASTERY_PRESENCE": "0" }
   },
   "saves": ["{install}/save", "{install}/miis"],
   "folders": {

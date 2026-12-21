@@ -6,7 +6,7 @@
   "name": "Super Smash Bros. Ultimate",
   "short_name": "Smash Ultimate",
   "about": "Everyone is here, now natively on your PC. OpenSmash rebuilds Super Smash Bros. Ultimate into a program made for your computer, with no emulator.",
-  "credits": "OpenSmash",
+  "credits": "SmashMP, built on OpenSmash",
   "version": "0.7.0",
   "server_game": "opensmashmp",
   "tile_seed": "#2",
