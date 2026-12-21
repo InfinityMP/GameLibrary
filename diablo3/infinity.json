@@ -6,7 +6,7 @@
   "name": "Diablo III: Eternal Collection",
   "short_name": "Diablo III",
   "about": "Sanctuary needs its heroes again. Diablo III Recomp rebuilds Diablo III: Eternal Collection into a program made for your PC, with no emulator.",
-  "version": "1.10.1",
+  "version": "1.10.2",
   "server_game": "diablo3mp",
   "tile_seed": "#4",
   "accent": "#2fb5a8",
@@ -38,10 +38,10 @@
     "windows-x64": [
       {
         "repo": "InfinityMP/Diablo3Recomp",
-        "tag": "v1.10.1",
-        "name": "Diablo3Recomp-v1.10.1-Windows-x64.zip",
-        "size": 86448828,
-        "sha256": "c9657b7414a9947ad6168f48f9c3114558372885b26b1bbc34c3bb14adb4e5fb",
+        "tag": "v1.10.2",
+        "name": "Diablo3Recomp-v1.10.2-Windows-x64.zip",
+        "size": 86442800,
+        "sha256": "5a32bba6d1cdc47fef6ef6327e55e6ce44acf537eea30f134ff49e81c3ee0d62",
         "kind": "zip",
         "strip": "*/",
         "avx2": true
@@ -50,10 +50,10 @@
     "linux-x64": [
       {
         "repo": "InfinityMP/Diablo3Recomp",
-        "tag": "v1.10.1",
-        "name": "Diablo3Recomp-v1.10.1-Linux-x64.zip",
-        "size": 107593669,
-        "sha256": "f953bf621c3ce991495cdbcae5b052f5e606962b4fc4251b11b47b4724ca5d58",
+        "tag": "v1.10.2",
+        "name": "Diablo3Recomp-v1.10.2-Linux-x64.zip",
+        "size": 107594507,
+        "sha256": "b9749df5fcb036e4e18f734ab9ab2e8aab04607faa066447bbbe50fef0cd7137",
         "kind": "zip",
         "strip": "*/",
         "avx2": true
@@ -63,7 +63,7 @@
   "mod": {
     "id": "diablo3mp",
     "name": "Diablo3MP",
-    "version": "0.3.0",
+    "version": "0.3.2",
     "mods_dir": "{install}/mods",
     "launch_args": [
       "play",
@@ -72,10 +72,10 @@
     ],
     "asset": {
       "repo": "InfinityMP/Diablo3MP",
-      "tag": "v0.3.0",
-      "name": "Diablo3MP-0.3.0.zip",
-      "size": 1602374,
-      "sha256": "c0a04f16ae6e70939e9a3f0a75aea8a8a8adc75e0bba01665a85dbb0893f1a53",
+      "tag": "v0.3.2",
+      "name": "Diablo3MP-0.3.2.zip",
+      "size": 1626554,
+      "sha256": "f69c0132e3c1e1ee9e54c6032227a35b7b463152fce9d3eb0e27b7c4c63a1648",
       "kind": "zip"
     },
     "online": {
