@@ -3,7 +3,7 @@
                    "Post-Processing": "eye", "Other Settings": "menu", "Advanced": "settings" },
   "text_keys": ["ge_render_scale"],
   "id": "goldeneye",
-  "stage": "beta",
+  "stage": "released",
   "channel": "fork",
   "name": "GoldenEye 007",
   "short_name": "GoldenEye",

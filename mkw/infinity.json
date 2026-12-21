@@ -2,7 +2,7 @@
   "group_icons": { "Screen": "fullscreen", "Graphics": "star", "Sound": "volume", "Controls": "gamepad", "General": "globe",
                    "Advanced": "settings", "Hacks": "flag", "Display": "monitor" },
   "id": "mkw",
-  "stage": "beta",
+  "stage": "released",
   "channel": "official",
   "name": "Mario Kart World",
   "short_name": "MKW",

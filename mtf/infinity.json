@@ -1,7 +1,7 @@
 {
   "group_icons": { "Screen": "monitor", "Graphics": "eye", "Game": "play", "Sound": "volume", "Controls": "gamepad", "Multiplayer": "globe", "Cheats": "star", "Menu": "menu", "Advanced": "settings" },
   "id": "mtf",
-  "stage": "beta",
+  "stage": "released",
   "channel": "fork",
   "name": "Mario Tennis Fever",
   "short_name": "MTF",
