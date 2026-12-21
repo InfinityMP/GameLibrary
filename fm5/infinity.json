@@ -5,7 +5,7 @@
   "channel": "fork",
   "name": "Forza Motorsport 5",
   "short_name": "FM5",
-  "about": "Private online races with your friends in Forza Motorsport 5, running in Azimuth on Windows and Linux/Steam Deck. You need your own copy of the game. A fan project, not affiliated with Microsoft, Turn 10 Studios or Playground Games.",
+  "about": "Private online races with your friends in Forza Motorsport 5, running in Azimuth on Windows and Linux/Steam Deck. A fan project, not affiliated with Microsoft, Turn 10 Studios or Playground Games.",
   "tile_seed": "#1",
   "accent": "#ff7a00",
   "repo": "InfinityMP/ForzaMP",

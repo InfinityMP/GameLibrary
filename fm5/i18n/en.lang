@@ -2,4 +2,4 @@
 # Written by tools/game_texts.py from ../recomplauncher.json: run it again, never edit this file.
 # key = value; "\n" is a line break. Keys: see the script.
 
-game.about = Private online races with your friends in Forza Motorsport 5, running in Azimuth on Windows and Linux/Steam Deck. You need your own copy of the game. A fan project, not affiliated with Microsoft, Turn 10 Studios or Playground Games.
+game.about = Private online races with your friends in Forza Motorsport 5, running in Azimuth on Windows and Linux/Steam Deck. A fan project, not affiliated with Microsoft, Turn 10 Studios or Playground Games.

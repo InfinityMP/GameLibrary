@@ -5,7 +5,7 @@
   "channel": "official",
   "name": "Diablo III: Eternal Collection",
   "short_name": "Diablo III",
-  "about": "Sanctuary needs its heroes again. Diablo III Recomp rebuilds Diablo III: Eternal Collection from your own copy of the game into a program made for your PC, with no emulator.",
+  "about": "Sanctuary needs its heroes again. Diablo III Recomp rebuilds Diablo III: Eternal Collection into a program made for your PC, with no emulator.",
   "version": "1.10.1",
   "server_game": "diablo3mp",
   "tile_seed": "#4",

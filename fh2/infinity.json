@@ -5,7 +5,7 @@
   "channel": "fork",
   "name": "Forza Horizon 2",
   "short_name": "FH2",
-  "about": "Online play is back for Forza Horizon 2 on PC: Free Roam with other players, co-op Bucket List, Road Trips and car meets, plus private lobbies you can share with a 6-digit PIN. Runs in Azimuth on Windows and Linux/Steam Deck. You need your own copy of the game. A fan project, not affiliated with Microsoft, Turn 10 Studios or Playground Games.",
+  "about": "Online play is back for Forza Horizon 2 on PC: Free Roam with other players, co-op Bucket List, Road Trips and car meets, plus private lobbies you can share with a 6-digit PIN. Runs in Azimuth on Windows and Linux/Steam Deck. A fan project, not affiliated with Microsoft, Turn 10 Studios or Playground Games.",
   "tile_seed": "#5",
   "accent": "#e6007e",
   "repo": "InfinityMP/ForzaMP",

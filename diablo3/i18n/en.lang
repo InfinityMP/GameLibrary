@@ -2,7 +2,7 @@
 # Written by tools/game_texts.py from ../recomplauncher.json: run it again, never edit this file.
 # key = value; "\n" is a line break. Keys: see the script.
 
-game.about = Sanctuary needs its heroes again. Diablo III Recomp rebuilds Diablo III: Eternal Collection from your own copy of the game into a program made for your PC, with no emulator.
+game.about = Sanctuary needs its heroes again. Diablo III Recomp rebuilds Diablo III: Eternal Collection into a program made for your PC, with no emulator.
 
 group.Display = Display
 group.Graphics = Graphics
