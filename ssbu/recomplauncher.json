@@ -29,7 +29,7 @@
     "program": ["recomplauncher-prepare.cmd", "recomplauncher-prepare.sh"],
     "label": "Build OpenSmash from your copy of the game (about 40-45 minutes the first time)",
     "args": ["-Game", "{input:game}", "-ProdKeys", "{input:prodkeys}", "-TitleKeys", "{input:titlekeys}"],
-    "env": { "OPENSMASH_RELEASE_TAG": "v0.7.1" },
+    "env": { "OPENSMASH_RELEASE_TAG": "v0.7.2" },
     "options": [
       {
         "id": "msvc_license",

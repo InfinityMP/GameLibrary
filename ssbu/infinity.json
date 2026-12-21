@@ -7,7 +7,7 @@
   "short_name": "Smash Ultimate",
   "about": "Everyone is here, now natively on your PC. OpenSmash rebuilds Super Smash Bros. Ultimate into a program made for your computer, with no emulator.",
   "credits": "SmashMP, built on OpenSmash",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "server_game": "opensmashmp",
   "tile_seed": "#2",
   "accent": "#ff3b30",
@@ -19,7 +19,7 @@
   "launch_adapter": "opensmash",
   "prepare_env": { "OPENSMASH_RELEASE_TAG": "v{version}", "SSBU_DISCORD": "0" },
   "start_in": "{install}",
-  "proof": ["recomplauncher-prepare.cmd", "tools/recomplauncher_prepare.ps1"],
+  "proof": ["tools/recomplauncher_prepare.ps1", "tools/install_opensmash.ps1"],
   "disk_bytes": 64424509440,
   "memory_bytes": 17179869184,
   "setup_minutes": 45,
@@ -48,13 +48,13 @@
   },
   "packages": {
     "windows-x64": [
-      { "repo": "InfinityMP/OpenSmash-Ultimate", "tag": "v0.7.1", "name": "OpenSmash-v0.7.1-Windows-x64.zip",
-        "size": 10153782, "sha256": "2c248d585b6c33a2f6f4f4783a34593f73b2993fc92e0d4d744af82b772143c5",
+      { "repo": "InfinityMP/OpenSmash-Ultimate", "tag": "v0.7.2", "name": "OpenSmash-v0.7.2-Windows-x64.zip",
+        "size": 10154037, "sha256": "bbea938648a423f05c98845d525c35c0f26c967a72ccc36afb3d7f806ddc79f5",
         "kind": "zip", "avx2": false }
     ],
     "linux-x64": [
-      { "repo": "InfinityMP/OpenSmash-Ultimate", "tag": "v0.7.1", "name": "OpenSmash-v0.7.1-Linux-x64.zip",
-        "size": 10153782, "sha256": "2c248d585b6c33a2f6f4f4783a34593f73b2993fc92e0d4d744af82b772143c5",
+      { "repo": "InfinityMP/OpenSmash-Ultimate", "tag": "v0.7.2", "name": "OpenSmash-v0.7.2-Linux-x64.zip",
+        "size": 10153722, "sha256": "aae94d01314d5935f78bc1600de7431c2fbc354d1087bfedda106d11ea02c1ef",
         "kind": "zip", "avx2": false }
     ]
   }
