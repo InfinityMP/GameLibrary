@@ -2,7 +2,7 @@
   "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
   "format": 1,
   "name": "OpenSmash-Ultimate",
-  "repo": "OpenSmash-Ultimate/OpenSmash-Ultimate",
+  "repo": "InfinityMP/OpenSmash-Ultimate",
   "inputs": [
     {
       "id": "game",
@@ -29,7 +29,7 @@
     "program": ["recomplauncher-prepare.cmd"],
     "label": "Build OpenSmash from your copy of the game (about 40-45 minutes the first time)",
     "args": ["-Game", "{input:game}", "-ProdKeys", "{input:prodkeys}", "-TitleKeys", "{input:titlekeys}"],
-    "env": { "OPENSMASH_RELEASE_TAG": "v0.6.3" },
+    "env": { "OPENSMASH_RELEASE_TAG": "v0.7.0" },
     "options": [
       {
         "id": "msvc_license",
@@ -47,9 +47,9 @@
     "done": ["{install}/build/ssbu.exe", "{install}/dump/modules/romfs.cfg"]
   },
   "start": {
-    "program": ["build/ssbu.exe", "OpenSmash.exe"],
-    "args": ["dump/modules", "--status", "30"],
-    "env": { "SSBU_DISCORD": "0", "SSBU_OFFICIAL_LOBBY": "127.0.0.1:9", "SSBU_RESULTS_LOBBY": "off", "SSBU_MASTERY_REPORT": "0", "SSBU_MASTERY_PRESENCE": "0" }
+    "program": ["build/ssbu.exe"],
+    "args": ["dump/modules", "--status", "30", "--online"],
+    "env": { "SSBU_DISCORD": "0", "SSBU_RESULTS_LOBBY": "off", "SSBU_MASTERY_REPORT": "0", "SSBU_MASTERY_PRESENCE": "0" }
   },
   "saves": ["{install}/save", "{install}/miis"],
   "folders": {

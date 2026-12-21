@@ -7,19 +7,19 @@
   "short_name": "Smash Ultimate",
   "about": "Everyone is here, now natively on your PC. OpenSmash rebuilds Super Smash Bros. Ultimate into a program made for your computer, with no emulator.",
   "credits": "OpenSmash",
-  "version": "0.6.3",
+  "version": "0.7.0",
   "server_game": "opensmashmp",
   "tile_seed": "#2",
   "accent": "#ff3b30",
   "group_icons": { "Display": "monitor", "Graphics": "eye", "Sound": "volume", "Online": "globe", "Save": "trophy" },
-  "repo": "OpenSmash-Ultimate/OpenSmash-Ultimate",
-  "accepted_repos": ["OpenSmash-Ultimate/OpenSmash-Ultimate"],
-  "known_repos": [],
+  "repo": "InfinityMP/OpenSmash-Ultimate",
+  "accepted_repos": ["InfinityMP/OpenSmash-Ultimate"],
+  "known_repos": ["OpenSmash-Ultimate/OpenSmash-Ultimate"],
   "protocol": "recomplauncher",
   "launch_adapter": "opensmash",
   "prepare_env": { "OPENSMASH_RELEASE_TAG": "v{version}", "SSBU_DISCORD": "0" },
   "start_in": "{install}",
-  "proof": ["OpenSmash.exe", "tools/recomplauncher_prepare.ps1"],
+  "proof": ["recomplauncher-prepare.cmd", "tools/recomplauncher_prepare.ps1"],
   "disk_bytes": 64424509440,
   "memory_bytes": 17179869184,
   "setup_minutes": 45,
@@ -48,8 +48,8 @@
   },
   "packages": {
     "windows-x64": [
-      { "repo": "OpenSmash-Ultimate/OpenSmash-Ultimate", "tag": "v0.6.3", "name": "OpenSmash-v0.6.3-Windows-x64.zip",
-        "size": 85292952, "sha256": "d29abe2f774a264dcb0104d89e72ba4c9b37127534603dd923cfe50036da90a7",
+      { "repo": "InfinityMP/OpenSmash-Ultimate", "tag": "v0.7.0", "name": "OpenSmash-v0.7.0-Windows-x64.zip",
+        "size": 10149259, "sha256": "e17757f972ff25f5a8d47c1226e4f1a76689ba2cb5a308a36e21aa885dc321e7",
         "kind": "zip", "avx2": false }
     ]
   }
