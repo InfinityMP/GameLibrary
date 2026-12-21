@@ -47,6 +47,9 @@ Launchers from 0.1.7 announce a new game to every player, with its art and the p
 | `about` | What the project is, in a sentence or two (translated as `game.about` in `i18n/`). Without it the launcher says the game is here and how it is set up |
 | `credits` | Who made the recomp, as they call themselves. Without it, the owner of its repository: for a fork, of the first of `known_repos` |
 
+`"mastery": true` says the game's server keeps each player's mastery (points, matches and wins, per fighter): launchers
+from 0.1.15 show it on players' profiles. Older launchers leave it out.
+
 ## Coming soon, beta, released
 
 `stage` in `infinity.json` says how far a game's online play is, from launchers 0.1.9 on:
