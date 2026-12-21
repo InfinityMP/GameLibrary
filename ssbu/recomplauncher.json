@@ -26,10 +26,10 @@
     }
   ],
   "prepare": {
-    "program": ["recomplauncher-prepare.cmd"],
+    "program": ["recomplauncher-prepare.cmd", "recomplauncher-prepare.sh"],
     "label": "Build OpenSmash from your copy of the game (about 40-45 minutes the first time)",
     "args": ["-Game", "{input:game}", "-ProdKeys", "{input:prodkeys}", "-TitleKeys", "{input:titlekeys}"],
-    "env": { "OPENSMASH_RELEASE_TAG": "v0.7.0" },
+    "env": { "OPENSMASH_RELEASE_TAG": "v0.7.1" },
     "options": [
       {
         "id": "msvc_license",
@@ -44,10 +44,10 @@
         "required": true
       }
     ],
-    "done": ["{install}/build/ssbu.exe", "{install}/dump/modules/romfs.cfg"]
+    "done": ["{install}/build/infinity_ready.txt", "{install}/dump/modules/romfs.cfg"]
   },
   "start": {
-    "program": ["build/ssbu.exe"],
+    "program": ["build/ssbu.exe", "play-infinity.sh"],
     "args": ["dump/modules", "--status", "30", "--online"],
     "env": { "SSBU_DISCORD": "0", "SSBU_MASTERY_PRESENCE": "0" }
   },
@@ -57,7 +57,7 @@
     "logs": [{ "path": "{install}/build" }]
   },
   "actions": [{ "id": "logs", "label": "Open the logs folder", "open": "logs" }],
-  "system": { "windows": { "version": "10", "graphics": { "vulkan": "1.3", "d3d11": "11.0" } } },
+  "system": { "windows": { "version": "10", "graphics": { "vulkan": "1.3", "d3d11": "11.0" } }, "linux": { "graphics": { "vulkan": "1.3" } } },
   "config": [{ "id": "main", "format": "ini", "file": [{ "path": "{install}/config/display.ini" }] }],
   "groups": [{ "id": "Display" }, { "id": "Graphics" }, { "id": "Sound" }, { "id": "Online" }],
   "settings": [
