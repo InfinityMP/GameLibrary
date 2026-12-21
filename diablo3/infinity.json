@@ -1,7 +1,7 @@
 {
   "id": "diablo3",
   "stage": "beta",
-  "min_launcher": "0.1.9",
+  "min_launcher": "0.1.13",
   "channel": "official",
   "name": "Diablo III: Eternal Collection",
   "short_name": "Diablo III",
@@ -17,22 +17,18 @@
     "Controls": "gamepad",
     "Language": "globe"
   },
-  "repo": "retrogameworld/Diablo3Recomp",
+  "repo": "InfinityMP/Diablo3Recomp",
   "accepted_repos": [
-    "retrogameworld/Diablo3Recomp",
     "InfinityMP/Diablo3Recomp"
   ],
-  "known_repos": [],
+  "known_repos": [
+    "retrogameworld/Diablo3Recomp"
+  ],
   "protocol": "recomplauncher",
   "start_in": "{install}",
-  "front_end": {
-    "program": [
-      "Diablo3Recomp.exe"
-    ]
-  },
   "proof": [
-    "Diablo3Recomp.exe",
-    "bin/lasrecomp.exe"
+    "bin/gamelib-src/gamelib.h",
+    "bin/LASRecomp-LICENSE.txt"
   ],
   "disk_bytes": 26843545600,
   "memory_bytes": 8589934592,
@@ -41,11 +37,23 @@
   "packages": {
     "windows-x64": [
       {
-        "repo": "retrogameworld/Diablo3Recomp",
+        "repo": "InfinityMP/Diablo3Recomp",
         "tag": "v1.10.1",
-        "name": "Diablo3Recomp_Windows_v1.10.1.zip",
-        "size": 140417423,
-        "sha256": "8f5135437629ab158d3b63fa4934fb5a67edd776a1aa6893d59060d792021081",
+        "name": "Diablo3Recomp-v1.10.1-Windows-x64.zip",
+        "size": 86448828,
+        "sha256": "c9657b7414a9947ad6168f48f9c3114558372885b26b1bbc34c3bb14adb4e5fb",
+        "kind": "zip",
+        "strip": "*/",
+        "avx2": true
+      }
+    ],
+    "linux-x64": [
+      {
+        "repo": "InfinityMP/Diablo3Recomp",
+        "tag": "v1.10.1",
+        "name": "Diablo3Recomp-v1.10.1-Linux-x64.zip",
+        "size": 107593669,
+        "sha256": "f953bf621c3ce991495cdbcae5b052f5e606962b4fc4251b11b47b4724ca5d58",
         "kind": "zip",
         "strip": "*/",
         "avx2": true
@@ -55,7 +63,7 @@
   "mod": {
     "id": "diablo3mp",
     "name": "Diablo3MP",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "mods_dir": "{install}/mods",
     "launch_args": [
       "play",
@@ -64,10 +72,10 @@
     ],
     "asset": {
       "repo": "InfinityMP/Diablo3MP",
-      "tag": "v0.2.0",
-      "name": "Diablo3MP-0.2.0.zip",
-      "size": 1415809,
-      "sha256": "5b741951cbfb227f38999c85edcfd0d93966cc297bdb8c19741af6ff02be2552",
+      "tag": "v0.3.0",
+      "name": "Diablo3MP-0.3.0.zip",
+      "size": 1602374,
+      "sha256": "c0a04f16ae6e70939e9a3f0a75aea8a8a8adc75e0bba01665a85dbb0893f1a53",
       "kind": "zip"
     },
     "online": {
