@@ -1,2 +1,138 @@
-{  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",  "format": 1,  "name": "OpenSmash-Ultimate",  "repo": "InfinityMP/OpenSmash-Ultimate",  "inputs": [    {      "id": "game",      "label": "Super Smash Bros. Ultimate: a folder with the game (.xci, .nsp, .nsz or .nca), its 13.0.5 update and any DLC (.nsp or .nsz)",      "role": "game",      "formats": [{ "type": "folder" }],      "check": { "ids": ["01006A800016E000"] }    },    {      "id": "prodkeys",      "label": "Your Switch's prod.keys",      "role": "key",      "shared": "switch.prod-keys",      "formats": [{ "type": "file", "extensions": ["keys"] }]    },    {      "id": "titlekeys",      "label": "Your Switch's title.keys",      "role": "key",      "formats": [{ "type": "file", "extensions": ["keys"] }]    }  ],  "prepare": {    "program": ["recomplauncher-prepare.cmd", "recomplauncher-prepare.sh"],    "label": "Build OpenSmash from your copy of the game (about 40-45 minutes the first time)",    "args": ["-Game", "{input:game}", "-ProdKeys", "{input:prodkeys}", "-TitleKeys", "{input:titlekeys}"],    "env": { "OPENSMASH_RELEASE_TAG": "v0.7.3" },    "options": [      {        "id": "msvc_license",        "label": "Download Microsoft's C runtime and Windows SDK for the compiler (accept Microsoft's license terms)",        "note": "Needed to build the game unless Visual Studio with C++ and Clang tools is installed.",        "args": ["-AcceptLicense"],        "os": ["windows"],        "license": {          "name": "Microsoft Visual Studio Build Tools license terms",          "url": "https://visualstudio.microsoft.com/license-terms/"        },        "required": true      }    ],    "done": ["{install}/build/infinity_ready.txt", "{install}/dump/modules/romfs.cfg"],
-    "keeps_copy": true  },  "start": {    "program": ["build/ssbu.exe", "play-infinity.sh"],    "args": ["dump/modules", "--status", "30", "--online"],    "env": { "SSBU_DISCORD": "0", "SSBU_MASTERY_PRESENCE": "0" }  },  "saves": ["{install}/save", "{install}/miis"],  "folders": {    "saves": [{ "path": "{install}/save" }],    "logs": [{ "path": "{install}/build" }]  },  "actions": [{ "id": "logs", "label": "Open the logs folder", "open": "logs" }],  "system": { "windows": { "version": "10", "graphics": { "vulkan": "1.3", "d3d11": "11.0" } }, "linux": { "graphics": { "vulkan": "1.3" } } },  "config": [{ "id": "main", "format": "ini", "file": [{ "path": "{install}/config/display.ini" }] }],  "groups": [{ "id": "Display" }, { "id": "Graphics" }, { "id": "Sound" }, { "id": "Online" }],  "settings": [    {      "id": "window", "group": "Display", "label": "Window",      "choices": [        { "label": "Window", "set": { "window": "windowed" } },        { "label": "Borderless", "set": { "window": "borderless" } },        { "label": "Full screen", "set": { "window": "fullscreen" } }      ],      "defaults": { "window": "windowed" }    },    {      "id": "window_size", "group": "Display", "label": "Window size",      "choices": [        { "label": "1280 × 720", "set": { "width": "1280", "height": "720" } },        { "label": "1600 × 900", "set": { "width": "1600", "height": "900" } },        { "label": "1920 × 1080", "set": { "width": "1920", "height": "1080" } },        { "label": "2560 × 1440", "set": { "width": "2560", "height": "1440" } },        { "label": "3840 × 2160", "set": { "width": "3840", "height": "2160" } }      ],      "defaults": { "width": "1280", "height": "720" }    },    {      "id": "pacing", "group": "Display", "label": "Frame pacing",      "help": "Steady 60 suits any monitor. With G-Sync or FreeSync each frame is shown the moment it is ready.",      "choices": [        { "label": "Steady 60", "set": { "pacing": "clock" } },        { "label": "G-Sync or FreeSync monitor", "set": { "pacing": "vrr" } },        { "label": "Follow the monitor", "set": { "pacing": "display" } }      ],      "defaults": { "pacing": "clock" }    },    {      "id": "overlay", "group": "Display", "label": "Show the frame rate",      "choices": [{ "label": "Off", "set": { "overlay": "0" } }, { "label": "On", "set": { "overlay": "1" } }],      "defaults": { "overlay": "1" }    },    {      "id": "render_scale", "group": "Graphics", "label": "Render scale",      "help": "How many pixels the game draws. 1x is 1920 × 1080, the game's own; higher is sharper and asks more of the graphics card.",      "choices": [        { "label": "1x", "set": { "render_scale": "1" } },        { "label": "As big as the window", "set": { "render_scale": "auto" } },        { "label": "1.5x", "set": { "render_scale": "1.5" } },        { "label": "2x", "set": { "render_scale": "2" } },        { "label": "3x", "set": { "render_scale": "3" } }      ],      "defaults": { "render_scale": "1" }    },    {      "id": "aspect", "group": "Graphics", "label": "Aspect ratio",      "help": "A wider picture shows more at the sides. Online matches are always at 16:9.",      "choices": [        { "label": "16:9", "set": { "aspect": "16:9" } },        { "label": "The monitor's", "set": { "aspect": "auto" } },        { "label": "21:9", "set": { "aspect": "21:9" } },        { "label": "32:9", "set": { "aspect": "32:9" } }      ],      "defaults": { "aspect": "16:9" }    },    {      "id": "renderer", "group": "Graphics", "label": "Renderer",      "choices": [        { "label": "Automatic", "set": { "renderer": "auto" } },        { "label": "Vulkan", "set": { "renderer": "vulkan" } },        { "label": "Direct3D 11", "set": { "renderer": "direct3d11" } }      ],      "defaults": { "renderer": "auto" }    },    {      "id": "volume", "group": "Sound", "label": "Volume",      "slider": { "key": "volume", "min": 0, "max": 100, "step": 5, "format": "%d" },      "defaults": { "volume": "100" }    },    {      "id": "net_ping", "group": "Online", "label": "Show the ping in online fights",      "choices": [{ "label": "Off", "set": { "net_ping": "0" } }, { "label": "On", "set": { "net_ping": "1" } }],      "defaults": { "net_ping": "1" }    }  ]}
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "OpenSmash-Ultimate",
+  "repo": "InfinityMP/OpenSmash-Ultimate",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Super Smash Bros. Ultimate: a folder with the game (.xci, .nsp, .nsz or .nca), its 13.0.5 update and any DLC (.nsp or .nsz)",
+      "role": "game",
+      "formats": [{ "type": "folder" }],
+      "check": { "ids": ["01006A800016E000"] }
+    },
+    {
+      "id": "prodkeys",
+      "label": "Your Switch's prod.keys",
+      "role": "key",
+      "shared": "switch.prod-keys",
+      "formats": [{ "type": "file", "extensions": ["keys"] }]
+    },
+    {
+      "id": "titlekeys",
+      "label": "Your Switch's title.keys",
+      "role": "key",
+      "formats": [{ "type": "file", "extensions": ["keys"] }]
+    }
+  ],
+  "prepare": {
+    "program": ["recomplauncher-prepare.cmd", "recomplauncher-prepare.sh"],
+    "label": "Build OpenSmash from your copy of the game (about 40-45 minutes the first time)",
+    "args": ["-Game", "{input:game}", "-ProdKeys", "{input:prodkeys}", "-TitleKeys", "{input:titlekeys}"],
+    "env": { "OPENSMASH_RELEASE_TAG": "v0.7.4" },
+    "options": [
+      {
+        "id": "msvc_license",
+        "label": "Download Microsoft's C runtime and Windows SDK for the compiler (accept Microsoft's license terms)",
+        "note": "Needed to build the game unless Visual Studio with C++ and Clang tools is installed.",
+        "args": ["-AcceptLicense"],
+        "os": ["windows"],
+        "license": {
+          "name": "Microsoft Visual Studio Build Tools license terms",
+          "url": "https://visualstudio.microsoft.com/license-terms/"
+        },
+        "required": true
+      }
+    ],
+    "done": ["{install}/build/infinity_ready.txt", "{install}/dump/modules/romfs.cfg"],
+    "keeps_copy": true
+  },
+  "start": {
+    "program": ["build/ssbu.exe", "play-infinity.sh"],
+    "args": ["dump/modules", "--status", "30", "--online"],
+    "env": { "SSBU_DISCORD": "0", "SSBU_MASTERY_PRESENCE": "0" }
+  },
+  "saves": ["{install}/save", "{install}/miis"],
+  "folders": {
+    "saves": [{ "path": "{install}/save" }],
+    "logs": [{ "path": "{install}/build" }]
+  },
+  "actions": [{ "id": "logs", "label": "Open the logs folder", "open": "logs" }],
+  "system": { "windows": { "version": "10", "graphics": { "vulkan": "1.3", "d3d11": "11.0" } }, "linux": { "graphics": { "vulkan": "1.3" } } },
+  "config": [{ "id": "main", "format": "ini", "file": [{ "path": "{install}/config/display.ini" }] }],
+  "groups": [{ "id": "Display" }, { "id": "Graphics" }, { "id": "Sound" }, { "id": "Online" }],
+  "settings": [
+    {
+      "id": "window", "group": "Display", "label": "Window",
+      "choices": [
+        { "label": "Window", "set": { "window": "windowed" } },
+        { "label": "Borderless", "set": { "window": "borderless" } },
+        { "label": "Full screen", "set": { "window": "fullscreen" } }
+      ],
+      "defaults": { "window": "windowed" }
+    },
+    {
+      "id": "window_size", "group": "Display", "label": "Window size",
+      "choices": [
+        { "label": "1280 × 720", "set": { "width": "1280", "height": "720" } },
+        { "label": "1600 × 900", "set": { "width": "1600", "height": "900" } },
+        { "label": "1920 × 1080", "set": { "width": "1920", "height": "1080" } },
+        { "label": "2560 × 1440", "set": { "width": "2560", "height": "1440" } },
+        { "label": "3840 × 2160", "set": { "width": "3840", "height": "2160" } }
+      ],
+      "defaults": { "width": "1280", "height": "720" }
+    },
+    {
+      "id": "pacing", "group": "Display", "label": "Frame pacing",
+      "help": "Steady 60 suits any monitor. With G-Sync or FreeSync each frame is shown the moment it is ready.",
+      "choices": [
+        { "label": "Steady 60", "set": { "pacing": "clock" } },
+        { "label": "G-Sync or FreeSync monitor", "set": { "pacing": "vrr" } },
+        { "label": "Follow the monitor", "set": { "pacing": "display" } }
+      ],
+      "defaults": { "pacing": "clock" }
+    },
+    {
+      "id": "render_scale", "group": "Graphics", "label": "Render scale",
+      "help": "How many pixels the game draws. 1x is 1920 × 1080, the game's own; higher is sharper and asks more of the graphics card.",
+      "choices": [
+        { "label": "1x", "set": { "render_scale": "1" } },
+        { "label": "As big as the window", "set": { "render_scale": "auto" } },
+        { "label": "1.5x", "set": { "render_scale": "1.5" } },
+        { "label": "2x", "set": { "render_scale": "2" } },
+        { "label": "3x", "set": { "render_scale": "3" } }
+      ],
+      "defaults": { "render_scale": "1" }
+    },
+    {
+      "id": "aspect", "group": "Graphics", "label": "Aspect ratio",
+      "help": "A wider picture shows more at the sides. Online matches are always at 16:9.",
+      "choices": [
+        { "label": "16:9", "set": { "aspect": "16:9" } },
+        { "label": "The monitor's", "set": { "aspect": "auto" } },
+        { "label": "21:9", "set": { "aspect": "21:9" } },
+        { "label": "32:9", "set": { "aspect": "32:9" } }
+      ],
+      "defaults": { "aspect": "16:9" }
+    },
+    {
+      "id": "renderer", "group": "Graphics", "label": "Renderer",
+      "choices": [
+        { "label": "Automatic", "set": { "renderer": "auto" } },
+        { "label": "Vulkan", "set": { "renderer": "vulkan" } },
+        { "label": "Direct3D 11", "set": { "renderer": "direct3d11" } }
+      ],
+      "defaults": { "renderer": "auto" }
+    },
+    {
+      "id": "volume", "group": "Sound", "label": "Volume",
+      "slider": { "key": "volume", "min": 0, "max": 100, "step": 5, "format": "%d" },
+      "defaults": { "volume": "100" }
+    },
+    {
+      "id": "net_ping", "group": "Online", "label": "Show the ping in online fights",
+      "choices": [{ "label": "Off", "set": { "net_ping": "0" } }, { "label": "On", "set": { "net_ping": "1" } }],
+      "defaults": { "net_ping": "1" }
+    }
+  ]
+}
