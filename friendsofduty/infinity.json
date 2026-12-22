@@ -1,0 +1,38 @@
+{
+  "id": "friendsofduty",
+  "stage": "beta",
+  "channel": "fork",
+  "name": "Call of Duty Classic",
+  "short_name": "CoD Classic",
+  "version": "0.1.0",
+  "min_launcher": "0.1.16",
+  "about": "The multiplayer of Call of Duty Classic, rebuilt into a program made for your PC and Steam Deck, with no emulator: online on Infinity with rooms, friends, invitations and leaderboards, and United Offensive as a mode. A fan project, not affiliated with Activision, Infinity Ward or Sony.",
+  "credits": "Friends of Duty, built on NobodyPlaysLonelyNow",
+  "server_game": "friendsofduty",
+  "rooms": { "join": { "FOD_INFINITY_JOIN": "{room}" }, "records": "https://friendsofduty.infinitymp.dev" },
+  "tile_seed": "#9",
+  "accent": "#c9a35b",
+  "repo": "InfinityMP/FriendsOfDuty",
+  "accepted_repos": ["InfinityMP/FriendsOfDuty"],
+  "known_repos": [],
+  "protocol": "recomplauncher",
+  "front_end": { "program": ["fod-launcher.exe", "fod-launcher"] },
+  "proof": ["fod-game.exe"],
+  "version_file": "VERSION",
+  "layouts": [
+    { "proof": ["fod-game"], "done": ["{data}/manifest.json"], "version_file": "VERSION" }
+  ],
+  "disk_bytes": 5368709120,
+  "setup_minutes": 5,
+  "update_rebuilds": false,
+  "packages": {
+    "windows-x64": [
+      { "repo": "InfinityMP/FriendsOfDuty", "tag": "v0.1.0", "name": "friends-of-duty-windows-x64.zip", "size": 11512101, "sha256": "94f9adf536f2bc10f88c99df76d4f669eccfd63b06732c5b8227859c055d1a8e",
+        "kind": "zip", "strip": "", "avx2": false }
+    ],
+    "linux-x64": [
+      { "repo": "InfinityMP/FriendsOfDuty", "tag": "v0.1.0", "name": "friends-of-duty-linux-x64.zip", "size": 13704413, "sha256": "86a362a7f2b79b8984736268057a8c3fb49ddd053e58bd17c273d31a73d66008",
+        "kind": "zip", "strip": "", "avx2": false }
+    ]
+  }
+}

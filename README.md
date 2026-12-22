@@ -76,6 +76,7 @@ Snakerov. Diablo III's are from there too, by an_angry_mexican: cover 112698 (al
 Super Smash Bros. Ultimate's: cover 90008 by Gums, square 784247 by CandiedCat, hero 21448 by yst, logo 41499 by skua.
 The Forza games' covers and heroes: Forza Horizon 2's cover 476052 and hero 114647, Forza Horizon 3's cover 476060 and
 hero 114650, by Snakerov; Forza Motorsport 5's cover 48300 by TerrorK and hero 16975 by Arthur Lopes. Their squares and
-logos are ForzaMP's own emblem and wordmark. The games, their names and their artwork belong to their owners.
+logos are ForzaMP's own emblem and wordmark. Call of Duty Classic's: cover 334843 by LordGriffith, square 865060 by
+oDaVy, hero 36707 by CluckenDip, logo 20772 by WesleyTRV. The games, their names and their artwork belong to their owners.
 
 The rest is [GPL-3.0](LICENSE).
