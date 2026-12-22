@@ -50,6 +50,8 @@ Launchers from 0.1.7 announce a new game to every player, with its art and the p
 `"mastery": true` says the game's server keeps each player's mastery (points, matches and wins, per fighter): launchers
 from 0.1.15 show it on players' profiles. Older launchers leave it out.
 
+`update_minutes` says about how long an update's setup takes when a new release builds only the recomp's own part, not the game from the player's copy (`setup_minutes` is the first build). Launchers from 0.1.16 then say the update takes that long, not that the game is built again.
+
 ## Coming soon, beta, released
 
 `stage` in `infinity.json` says how far a game's online play is, from launchers 0.1.9 on:
