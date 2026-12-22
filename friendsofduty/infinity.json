@@ -16,7 +16,6 @@
   "accepted_repos": ["InfinityMP/FriendsOfDuty"],
   "known_repos": [],
   "protocol": "recomplauncher",
-  "front_end": { "program": ["fod-launcher.exe", "fod-launcher"] },
   "proof": ["fod-game.exe"],
   "version_file": "VERSION",
   "layouts": [
